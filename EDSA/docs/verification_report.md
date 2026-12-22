@@ -47,8 +47,7 @@ plausible-looking, but numerically incorrect accumulator output. The
 defect was root-caused using a custom cycle-accurate signal probe that
 logged every predictive-filter emission and every matched accumulate
 event, cross-referenced token-by-token against the golden model to
-isolate the exact point of divergence. The underlying RTL defect and its
-resolution are documented internally; this report covers verification
+isolate the exact point of divergence. This report covers verification
 results post-fix only.
 
 ## 4. Results
@@ -72,10 +71,14 @@ observed in behavioral simulation.
 
 ### 4.3 Compute Reduction
 
-100% of MAC operations were eliminated relative to a dense O(N²) baseline
-on every vector tested, by construction — the architecture only ever
-multiplies index-matched surviving pairs, never suppressed or
-non-matching tokens.
+MAC reduction is 1 - (matched pairs / tokens), against a dense dot product
+over all N positions.
+
+| Vector | Tokens | Matched pairs | MAC reduction |
+|---|---|---|---|
+| Synthetic bimodal | 4094 | 153 | 96.3% |
+| Llama-3.2-1B, layer 0 | 1602 | 420 | 73.8% |
+| Llama-3.2-1B, layer 15 | 1602 | 325 | 79.7% |
 
 ### 4.4 Bandwidth Characterization
 
@@ -109,7 +112,7 @@ across the design's full input space.**
 
 ## 6. Known Limitations of This Verification Pass
 
-- Only 3 of a planned 5-layer real-workload sweep executed (layers 4, 8,
+- Only 2 of a planned 5-layer real-workload sweep executed (layers 4, 8,
   12 pending)
 - Random and corner-case test classes not yet executed — coverage gap
   noted in §5
@@ -127,8 +130,8 @@ across the design's full input space.**
 Based on the results in §4, the design's Q/K sparse dot-product
 computation is verified **bit-exact correct** against an independent
 golden reference model, on both synthetic and real transformer-activation
-workloads, at the threshold and vector count tested. The compute-reduction
-claim (100% MAC elimination) is supported unconditionally by construction.
+workloads, at the threshold and vector count tested. MAC reduction at threshold 24
+was 96.3% (synthetic), 73.8% (layer 0) and 79.7% (layer 15).
 The bandwidth-reduction claim is **conditionally supported**, dependent on
 operating threshold and workload sparsity — not supported at the design's
 default threshold on real model data. Coverage remains incomplete pending

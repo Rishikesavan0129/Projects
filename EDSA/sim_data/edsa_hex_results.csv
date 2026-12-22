@@ -1,0 +1,15 @@
+metric,value
+threshold,24
+q_tokens,4094
+k_tokens,4094
+q_spikes,448
+k_spikes,434
+matched_pairs,153
+algorithmic_accum,372482
+cycle_accum,372482
+models_agree,True
+q_sparsity_pct,89.06
+k_sparsity_pct,89.40
+mac_reduction_pct,100.00
+simulation_cycles,4962
+cross_val_pass_rate_pct,100.0
