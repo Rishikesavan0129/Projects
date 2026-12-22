@@ -1,0 +1,84 @@
+# ===== WAKEEL GENERATED OPENLANE CONFIG.TCL (schema-driven, dynamically expandable) =====
+set ::env(CELL_PAD) 4.0
+set ::env(CLOCK_PERIOD) 20.0
+set ::env(CLOCK_PORT) "clk"
+set ::env(CTS_MAX_CAP) 1.0
+set ::env(CTS_TARGET_SKEW) 200.0
+set ::env(DIE_AREA) "0 0 1500 1500"
+set ::env(DIODE_INSERTION_STRATEGY) 3
+set ::env(DRT_OPT_ITERS) 64
+set ::env(FP_ASPECT_RATIO) 1.0
+set ::env(FP_CORE_UTIL) 40.0
+set ::env(FP_IO_HMETAL) 4
+set ::env(FP_IO_MODE) "random_equidistant"
+set ::env(FP_IO_VMETAL) 3
+set ::env(FP_PDN_CORE_RING) 0
+set ::env(FP_PDN_ENABLE_RAILS) 1
+set ::env(FP_PDN_HALO) "10 10"
+set ::env(FP_PDN_HPITCH) 153.6
+set ::env(FP_PDN_HWIDTH) 1.6
+set ::env(FP_PDN_VPITCH) 153.18
+set ::env(FP_PDN_VWIDTH) 1.6
+set ::env(FP_SIZING) "absolute"
+set ::env(FP_TAPCELL_DIST) 15.0
+set ::env(GLB_RESIZER_DESIGN_OPTIMIZATIONS) 0
+set ::env(GLB_RESIZER_HOLD_SLACK_MARGIN) 0.1
+set ::env(GLB_RESIZER_MAX_CAP_MARGIN) 0.1
+set ::env(GLB_RESIZER_MAX_SLEW_MARGIN) 0.1
+set ::env(GLB_RESIZER_TIMING_OPTIMIZATIONS) 0
+set ::env(GND_NETS) "VGND"
+set ::env(GRT_ADJUSTMENT) 0.15
+set ::env(GRT_ANT_ITERS) 3
+set ::env(GRT_MAX_DIODE_INS_ITERS) 3
+set ::env(GRT_OVERFLOW_ITERS) 50
+set ::env(LVS_INSERT_POWER_PINS) 1
+set ::env(MACRO_PLACEMENT_STATUS) "INFERRED"
+set ::env(MAGIC_DRC_USE_GDS) 0
+set ::env(MAGIC_EXT_USE_GDS) 0
+set ::env(MAGIC_GENERATE_GDS) 1
+set ::env(MAGIC_ZEROIZE_ORIGIN) 1
+set ::env(MAX_FANOUT_CONSTRAINT) 20
+set ::env(MAX_ROUTING_LAYER) "met5"
+set ::env(MAX_WIRE_LENGTH) 0.0
+set ::env(MIN_ROUTING_LAYER) "met1"
+set ::env(PDK) "sky130A"
+set ::env(PL_RANDOM_GLB_PLACEMENT) 0
+set ::env(PL_RESIZER_DESIGN_OPTIMIZATIONS) 0
+set ::env(PL_RESIZER_HOLD_MAX_BUFFER_PERCENT) 20
+set ::env(PL_RESIZER_HOLD_SLACK_MARGIN) 0.1
+set ::env(PL_RESIZER_MAX_CAP_MARGIN) 0.1
+set ::env(PL_RESIZER_MAX_SLEW_MARGIN) 0.1
+set ::env(PL_RESIZER_TIMING_OPTIMIZATIONS) 0
+set ::env(PL_TARGET_DENSITY) 0.55
+set ::env(QUIT_ON_MAGIC_DRC) 0
+set ::env(QUIT_ON_WARNINGS) 0
+set ::env(ROUTING_CORES) 4
+set ::env(RUN_CVC) 0
+set ::env(RUN_FILL_INSERTION) 1
+set ::env(RUN_KLAYOUT) 1
+set ::env(RUN_LINTER) 0
+set ::env(RUN_LVS) 1
+set ::env(RUN_MAGIC_DRC) 1
+set ::env(RUN_SPEF_EXTRACTION) 1
+set ::env(RUN_TAP_DECAP_INSERTION) 1
+set ::env(SPEF_EXTRACTOR) "openroad"
+set ::env(STD_CELL_LIBRARY) "sky130_fd_sc_hd"
+set ::env(SYNTH_BUFFERING) 1
+set ::env(SYNTH_CLOCK_TRANSITION) 0.15
+set ::env(SYNTH_CLOCK_UNCERTAINTY) 0.25
+set ::env(SYNTH_ELABORATE_ONLY) 0
+set ::env(SYNTH_FLAT_TOP) 0
+set ::env(SYNTH_MAX_FANOUT) 20
+set ::env(SYNTH_NO_FLAT) 0
+set ::env(SYNTH_READ_BLACKBOX_LIB) 0
+set ::env(SYNTH_STRATEGY) "AREA 0"
+set ::env(SYNTH_TIMING_DERATE) 0.05
+set ::env(USE_ARC_ANTENNA_CHECK) 1
+set ::env(VDD_NETS) "VPWR"
+set ::env(VERILATOR_RELAX) 0
+set ::env(DESIGN_NAME) "edsa_top"
+set ::env(VERILOG_FILES) [glob -nocomplain $::env(DESIGN_DIR)/../RTL/*.sv]
+# WARN: 'QUIT_ON_XOR_ERROR' not in schema for tool=openlane -- emitted best-effort
+set ::env(QUIT_ON_XOR_ERROR) "False"
+# WARN: 'RUN_KLAYOUT_XOR' not in schema for tool=openlane -- emitted best-effort
+set ::env(RUN_KLAYOUT_XOR) "False"

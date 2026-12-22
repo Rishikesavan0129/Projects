@@ -1,0 +1,42 @@
+[
+  {
+    "layer": 0,
+    "q_file": "./sim_data_multilayer/q_tokens_layer0.hex",
+    "k_file": "./sim_data_multilayer/k_tokens_layer0.hex",
+    "n_tokens": 1602,
+    "q_scale": 0.004580558743327856,
+    "k_scale": 0.0015543902991339564
+  },
+  {
+    "layer": 4,
+    "q_file": "./sim_data_multilayer/q_tokens_layer4.hex",
+    "k_file": "./sim_data_multilayer/k_tokens_layer4.hex",
+    "n_tokens": 1602,
+    "q_scale": 0.0021216925233602524,
+    "k_scale": 0.005824231542646885
+  },
+  {
+    "layer": 8,
+    "q_file": "./sim_data_multilayer/q_tokens_layer8.hex",
+    "k_file": "./sim_data_multilayer/k_tokens_layer8.hex",
+    "n_tokens": 1602,
+    "q_scale": 0.001547310035675764,
+    "k_scale": 0.005320422817021608
+  },
+  {
+    "layer": 12,
+    "q_file": "./sim_data_multilayer/q_tokens_layer12.hex",
+    "k_file": "./sim_data_multilayer/k_tokens_layer12.hex",
+    "n_tokens": 1602,
+    "q_scale": 0.004204788710922003,
+    "k_scale": 0.00709140207618475
+  },
+  {
+    "layer": 15,
+    "q_file": "./sim_data_multilayer/q_tokens_layer15.hex",
+    "k_file": "./sim_data_multilayer/k_tokens_layer15.hex",
+    "n_tokens": 1602,
+    "q_scale": 0.00348838372156024,
+    "k_scale": 0.003536345437169075
+  }
+]
