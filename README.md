@@ -28,7 +28,7 @@ Integrated PicoRV32 with custom spatial sparsity filters and an INT8 NPU.
 
 Dynamic Activation Sparsity IP for LLMs.
 
-Hardware-level token entropy evaluation and dynamic KV-cache pruning.
+Predictive gating of INT8 Query/Key tokens with a sparse dot-product engine.
 
 
 **Hardware FlashAttention Engine (FAE)**
@@ -45,4 +45,4 @@ NoC router (Crossbar + Direct Memory Access(DMA) ) IP Block.
 
 Mathematical Modeling $\rightarrow$ RTL Prototyping $\rightarrow$ UVM Verification $\rightarrow$ RTL-to-GDSII
 
-Every Project was Verified with strict adherence to timing closure, functional coverage, and physical(Magic) DRC rules.
+Verification status, coverage and physical-check results differ by project. See each project folder for details.

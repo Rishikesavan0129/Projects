@@ -30,7 +30,7 @@ A "spike" here is an emitted token event, not a spiking neuron.
 ## Running
 
 - Standalone: run `tb/run_full_hex_test.bat` (set your Vivado path first).
-- UVM: file paths are relative, so run the simulation from the repository root.
+- UVM: file paths are relative, so run the simulation from this `EDSA/` folder.
 
 ## Limitations
 
@@ -39,6 +39,9 @@ A "spike" here is an emitted token event, not a spiking neuron.
 - Sparse encoding costs more bytes than dense below about T = 32.
 - Only directed vectors were run. Random and corner tests are not yet run.
 - Functional coverage was 20.49%.
+- Reset between inputs. Without a reset, the predictor state carries into the
+  next input and the 12-bit token index keeps counting. Past 4096 tokens in total
+  it wraps and the result can be wrong. The results above are single inputs from reset.
 
 ## License
 
