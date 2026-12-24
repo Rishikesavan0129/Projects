@@ -15,8 +15,8 @@ module hafiz_soc_top #(
 
   // --- Sensor front-end (ADC) -----------------------------------------------
   input  wire        sensor_wr_en,
-  input  wire signed [15:0] i_in,
-  input  wire signed [15:0] q_in,
+  input  wire        [15:0] i_in,
+  input  wire        [15:0] q_in,
 
   // --- Debug / verification outputs -----------------------------------------
   output wire [31:0] mani_status_out,      

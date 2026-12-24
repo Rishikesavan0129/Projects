@@ -28,8 +28,8 @@ module bouncer_buffer_energy #(
 
     // ------------------------------------------------------------------ Write
     input  wire                         wr_en,
-    input  wire signed [D_WIDTH-1:0]    i_in,
-    input  wire signed [D_WIDTH-1:0]    q_in,
+    input  wire        [D_WIDTH-1:0]    i_in,
+    input  wire        [D_WIDTH-1:0]    q_in,
     input  wire        [15:0]           threshold,
     output wire                         full,
 
@@ -68,7 +68,7 @@ module bouncer_buffer_energy #(
     //  Sparsity Engine — combinational energy decision
     //  Extra sign/guard bit prevents overflow when squaring D_WIDTH values
     // -------------------------------------------------------------------------
-    wire signed [2*D_WIDTH:0] energy_calc;
+    wire        [2*D_WIDTH:0] energy_calc;
     wire                       valid_event;
 
     assign energy_calc = ($signed(i_in) * $signed(i_in)) +

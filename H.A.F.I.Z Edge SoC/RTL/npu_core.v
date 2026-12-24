@@ -18,10 +18,10 @@ module npu_core #(
     input  wire                          enable,
     input  wire                          clear_accum,
 
-    input  wire signed [DATA_WIDTH-1:0]  activation_in,
-    input  wire signed [DATA_WIDTH-1:0]  weight_in,
+    input  wire        [DATA_WIDTH-1:0]  activation_in,
+    input  wire        [DATA_WIDTH-1:0]  weight_in,
 
-    output reg  signed [ACCUM_WIDTH-1:0] mac_result_out,
+    output reg         [ACCUM_WIDTH-1:0] mac_result_out,
     output reg                           valid_out
 );
 
@@ -36,8 +36,8 @@ module npu_core #(
     // -------------------------------------------------------------------------
     // Pipeline registers
     // -------------------------------------------------------------------------
-    reg signed [PROD_WIDTH-1:0]   mult_stage;
-    reg signed [ACCUM_WIDTH-1:0]  accum_stage;
+    reg        [PROD_WIDTH-1:0]   mult_stage;
+    reg        [ACCUM_WIDTH-1:0]  accum_stage;
     reg                           mult_valid;
 
     // -------------------------------------------------------------------------
@@ -68,7 +68,7 @@ module npu_core #(
                     // is added next cycle from mult_stage.
                     accum_stage <= {ACCUM_WIDTH{1'b0}};
                 end else begin
-                    accum_stage <= accum_stage + $signed(mult_stage);
+                    accum_stage <= $signed(accum_stage) + $signed(mult_stage);
                 end
 
                 // valid_out pulses one cycle behind the multiply
