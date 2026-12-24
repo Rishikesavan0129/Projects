@@ -70,10 +70,6 @@ The defined functional coverage bins reached 100%. Code coverage was not measure
 
 Architecture by S. Rishi Kesavan. Bug fixes, boot/UART integration and the UVM environment were written with AI assistance. Simulation runs for the UVM results were done by the author.
 
-## Earlier preprint
-
-An earlier version of the design is described on Zenodo: [10.5281/zenodo.20995571](https://doi.org/10.5281/zenodo.20995571). Its results are not claimed for the code in this folder.
-
 ## License
 
 Apache-2.0 for the project's own files. PicoRV32 and PicoSoC files keep their ISC licence (see `NOTICE`).
