@@ -6,9 +6,9 @@
 //
 //  Operation:
 //    Each incoming IQ sample has its energy computed as E = I^2 + Q^2.
-//    If E > THRESHOLD the sample is written into the active ping-pong bank
+//    If E > threshold the sample is written into the active ping-pong bank
 //    and counted as a valid write.
-//    If E <= THRESHOLD the sample is squelched (dropped) and counted in
+//    If E <= threshold the sample is squelched (dropped) and counted in
 //    squelched_cnt. No memory write occurs, saving dynamic power.
 //
 //  Dual-bank ping-pong:
@@ -21,8 +21,7 @@
 
 module bouncer_buffer_energy #(
     parameter D_WIDTH   = 16,
-    parameter DEPTH     = 64,
-    parameter THRESHOLD = 500
+    parameter DEPTH     = 64
 )(
     input  wire                         clk,
     input  wire                         rst_n,
@@ -31,6 +30,7 @@ module bouncer_buffer_energy #(
     input  wire                         wr_en,
     input  wire signed [D_WIDTH-1:0]    i_in,
     input  wire signed [D_WIDTH-1:0]    q_in,
+    input  wire        [15:0]           threshold,
     output wire                         full,
 
     // ------------------------------------------------------------------ Read
@@ -73,13 +73,8 @@ module bouncer_buffer_energy #(
 
     assign energy_calc = ($signed(i_in) * $signed(i_in)) +
                          ($signed(q_in) * $signed(q_in));
-    assign valid_event  = (energy_calc > $signed({{1{1'b0}}, {(2*D_WIDTH){1'b0}}} |
-                            THRESHOLD[2*D_WIDTH-1:0]));
-
-    // Simpler equivalent that avoids elaborate cast — keeps it plain Verilog:
-    // valid_event is 1 when energy > THRESHOLD
-    wire valid_event_simple;
-    assign valid_event_simple = (energy_calc[2*D_WIDTH:0] > THRESHOLD);
+    // Keep the sample when its energy is above the programmed threshold
+    assign valid_event = ($unsigned(energy_calc) > {{(2*D_WIDTH-15){1'b0}}, threshold});
 
     // -------------------------------------------------------------------------
     //  Sequential core
@@ -99,7 +94,7 @@ module bouncer_buffer_energy #(
             //  WRITE PATH — sparsity gated
             // ------------------------------------------------------------------
             if (wr_en && !full) begin
-                if (valid_event_simple) begin
+                if (valid_event) begin
                     // Above threshold: write to active bank
                     if (wr_bank == 1'b0)
                         bank_0[wr_ptr] <= {i_in, q_in};

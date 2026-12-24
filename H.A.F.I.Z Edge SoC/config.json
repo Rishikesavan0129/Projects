@@ -1,0 +1,19 @@
+{
+  "DESIGN_NAME": "hafiz_soc_top",
+  "VERILOG_FILES": [
+    "dir::RTL/picorv32.v",
+    "dir::RTL/bouncer_buffer_energy.v",
+    "dir::RTL/mani.sv",
+    "dir::RTL/npu_core.v",
+    "dir::RTL/npu_pcpi_wrapper.v",
+    "dir::RTL/spimemio.v",
+    "dir::RTL/simpleuart.v",
+    "dir::RTL/hafiz_soc_top.v"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20,
+  "PNR_SDC_FILE": "dir::constraints/hafiz_constraints.sdc",
+  "SIGNOFF_SDC_FILE": "dir::constraints/hafiz_constraints.sdc",
+  "FP_CORE_UTIL": 35,
+  "PL_TARGET_DENSITY_PCT": 40
+}

@@ -5,6 +5,8 @@ _start:
   li   s0, 0x20000000        # peripherals
   li   t1, 4
   sw   t1, 0x100(s0)         # UART divider
+  li   t1, 2000
+  sw   t1, 0(s0)             # filter threshold
   li   a0, 'O';  sw a0, 0x104(s0)
   li   a0, 'K';  sw a0, 0x104(s0)
   li   a0, 10;   sw a0, 0x104(s0)

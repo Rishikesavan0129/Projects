@@ -146,18 +146,19 @@ module hafiz_soc_top #(
   wire        ednmp_empty;
   wire        ednmp_full;
   wire        ednmp_active_bank;
+  reg  [15:0] reg_ednmp_thresh;   // CSR 0x2000_0000
   reg         ednmp_rd_en_r;
 
   bouncer_buffer_energy #(
     .D_WIDTH   (16),
-    .DEPTH     (FIFO_DEPTH),
-    .THRESHOLD (EDNMP_THRESH)
+    .DEPTH     (FIFO_DEPTH)
   ) u_ednmp (
     .clk         (clk),
     .rst_n       (rst_n),
     .wr_en       (sensor_wr_en),
     .i_in        (i_in),
     .q_in        (q_in),
+    .threshold   (reg_ednmp_thresh),
     .full        (ednmp_full),
     .rd_en       (ednmp_rd_en_r),
     .rd_data     (ednmp_rd_data),
@@ -209,7 +210,6 @@ module hafiz_soc_top #(
   reg        mem_ready_r;
   reg [31:0] mem_rdata_r;
   reg [15:0] reg_mani_th_hab;   
-  reg [15:0] reg_ednmp_thresh;  
   reg [DMEM_AW-1:0] mani_write_ptr;
 
   assign mani_th_hab_csr = reg_mani_th_hab;

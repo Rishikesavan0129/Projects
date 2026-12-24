@@ -6,7 +6,7 @@ A small RISC-V SoC that filters sensor data in hardware, so the CPU and NPU work
 
 ```
 ADC I/Q --> Energy filter --> MANI habituation --> Data RAM + IRQ
-            I² + Q² > 500     |change| > threshold
+            I² + Q² > limit    |change| > threshold
                                                       |
 SPI flash --> PicoRV32 (RV32IM) <---------------------+
                  |        |
@@ -28,6 +28,7 @@ SPI flash --> PicoRV32 (RV32IM) <---------------------+
 | `0x00000000` | Instruction RAM (16 words) |
 | `0x00100000` | SPI flash, reset vector (IRQ vector `0x00100010`) |
 | `0x10000000` | Data RAM (16 words) |
+| `0x20000000` | Filter energy threshold (16 bit, reset 500) |
 | `0x20000010` | MANI threshold |
 | `0x20000014` - `0x20000018` | MANI status, last accepted sample |
 | `0x20000020` - `0x2000002C` | Filter data, filter valid, MANI delta, MANI write pointer |
@@ -63,7 +64,6 @@ The defined functional coverage bins reached 100%. Code coverage was not measure
 - No OpenLane/LibreLane run yet for this version, so no area, timing or power figures.
 - Instruction and data RAM are 64 bytes each, built from flip-flops.
 - The MANI write pointer stops at the last RAM word and overwrites it.
-- The filter threshold is fixed at 500. The register at `0x20000000` is not connected to it yet.
 - No pad ring and no FPGA or silicon test.
 
 ## Who did what
