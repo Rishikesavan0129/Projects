@@ -17,9 +17,9 @@ Silicon engineer focused on low-power computer architecture, Domain-Specific Arc
 
 **Core Architectures**
 
-**H.A.F.I.Z. Edge Core(Hardware Architecture for In-Phase and Quatra-Phase Zeroes)**
+**H.A.F.I.Z. Edge SoC (Hardware Architecture for In-Phase and Quatra-Phase Zeroes)**
 
-Neuromorphic-Inspired Tri-Core RISC-V SoC
+Neuromorphic-Inspired RISC-V SoC
 
 Integrated PicoRV32 with custom spatial sparsity filters and an INT8 NPU.
 
