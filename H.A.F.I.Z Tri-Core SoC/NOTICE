@@ -1,0 +1,8 @@
+H.A.F.I.Z. Edge SoC
+Copyright 2026 S. Rishi Kesavan
+
+Third-party code, under the ISC licence (see the header in each file):
+- RTL/picorv32.v    PicoRV32, Copyright Claire Xenia Wolf (modified copy)
+- RTL/spimemio.v    PicoSoC, Copyright Claire Xenia Wolf
+- RTL/simpleuart.v  PicoSoC, Copyright Claire Xenia Wolf
+- tb/spiflash.v     PicoSoC, Copyright Claire Xenia Wolf

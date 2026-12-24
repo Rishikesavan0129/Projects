@@ -1,0 +1,79 @@
+# H.A.F.I.Z. Edge SoC
+
+A small RISC-V SoC that filters sensor data in hardware, so the CPU and NPU work only on samples that matter.
+
+## Data path
+
+```
+ADC I/Q --> Energy filter --> MANI habituation --> Data RAM + IRQ
+            I² + Q² > 500     |change| > threshold
+                                                      |
+SPI flash --> PicoRV32 (RV32IM) <---------------------+
+                 |        |
+            INT8 MAC     UART
+```
+
+| Block | File | What it does |
+|---|---|---|
+| Energy filter | `bouncer_buffer_energy.v` | Drops weak samples, buffers the rest in two 64-deep banks |
+| MANI | `mani.sv` | Passes an I sample only if it changed enough from the last accepted one |
+| NPU | `npu_core.v`, `npu_pcpi_wrapper.v` | INT8 multiply-accumulate on the PicoRV32 coprocessor port |
+| CPU | `picorv32.v` | PicoRV32 (open source) |
+| Boot and serial | `spimemio.v`, `simpleuart.v` | PicoSoC blocks (open source) |
+
+## Programmer's view
+
+| Address | Use |
+|---|---|
+| `0x00000000` | Instruction RAM (16 words) |
+| `0x00100000` | SPI flash, reset vector (IRQ vector `0x00100010`) |
+| `0x10000000` | Data RAM (16 words) |
+| `0x20000010` | MANI threshold |
+| `0x20000014` - `0x20000018` | MANI status, last accepted sample |
+| `0x20000020` - `0x2000002C` | Filter data, filter valid, MANI delta, MANI write pointer |
+| `0x20000100` - `0x20000108` | UART divider, UART data, SPI config |
+
+NPU instruction: opcode `0x0B`, `funct7` 0 = accumulate, 1 = clear and start again.
+IRQ 3 = filter data ready. IRQ 4 = MANI event.
+
+## Run it
+
+Boot test (Icarus Verilog), from `tb/`:
+
+```
+sh run.sh
+```
+
+UVM (Vivado xsim), from `UVM/`: `run_xsim.bat` (Windows) or `sh run_xsim.sh`.
+
+## Verification
+
+UVM 1.2 environment with scoreboard, assertions and functional coverage. Result on xsim 2025.1:
+
+| Check | Compared | Errors |
+|---|---|---|
+| Energy filter | 25,984 | 0 |
+| MANI | 26,796 | 0 |
+| NPU | 105 | 0 |
+
+The defined functional coverage bins reached 100%. Code coverage was not measured.
+
+## Limits
+
+- No OpenLane/LibreLane run yet for this version, so no area, timing or power figures.
+- Instruction and data RAM are 64 bytes each, built from flip-flops.
+- The MANI write pointer stops at the last RAM word and overwrites it.
+- The filter threshold is fixed at 500. The register at `0x20000000` is not connected to it yet.
+- No pad ring and no FPGA or silicon test.
+
+## Who did what
+
+Architecture by S. Rishi Kesavan. Bug fixes, boot/UART integration and the UVM environment were written with AI assistance. Simulation runs for the UVM results were done by the author.
+
+## Earlier preprint
+
+An earlier version of the design is described on Zenodo: [10.5281/zenodo.20995571](https://doi.org/10.5281/zenodo.20995571). Its results are not claimed for the code in this folder.
+
+## License
+
+Apache-2.0 for the project's own files. PicoRV32 and PicoSoC files keep their ISC licence (see `NOTICE`).
