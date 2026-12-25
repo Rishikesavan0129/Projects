@@ -96,7 +96,7 @@ set_false_path -from [get_ports resetn]
 # ------------------------------------------------------------------------------
 # 6. Max Fanout / Transition
 # ------------------------------------------------------------------------------
-set_max_fanout  20  [current_design]
+set_max_fanout  10  [current_design]
 set_max_transition 1.5 [current_design]  ;# ns — sky130 limit ~1.5 ns
 
 # ------------------------------------------------------------------------------

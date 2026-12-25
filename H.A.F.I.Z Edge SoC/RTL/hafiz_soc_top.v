@@ -6,7 +6,7 @@
 module hafiz_soc_top #(
   parameter integer MEM_WORDS     = 16,     // REDUCED: 64 Bytes to prevent ABC Optimizer hang
   parameter integer DATA_WORDS    = 16,     // REDUCED: 64 Bytes to prevent ABC Optimizer hang
-  parameter integer FIFO_DEPTH    = 64,     // EDNMP bank depth
+  parameter integer FIFO_DEPTH    = 16,     // EDNMP bank depth
   parameter integer EDNMP_THRESH  = 500,    // I²+Q² energy threshold
   parameter integer MANI_TH_INIT  = 32      // MANI default th_hab (0x20)
 )(

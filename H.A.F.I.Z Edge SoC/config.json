@@ -12,6 +12,7 @@
   ],
   "CLOCK_PORT": "clk",
   "CLOCK_PERIOD": 20,
+  "MAX_FANOUT_CONSTRAINT": 10,
   "PNR_SDC_FILE": "dir::constraints/hafiz_constraints.sdc",
   "SIGNOFF_SDC_FILE": "dir::constraints/hafiz_constraints.sdc",
   "FP_CORE_UTIL": 35,
