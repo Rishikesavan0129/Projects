@@ -65,16 +65,32 @@ module bouncer_buffer_energy #(
     reg [1:0]           bank_ready;
 
     // -------------------------------------------------------------------------
-    //  Sparsity Engine — combinational energy decision
-    //  Extra sign/guard bit prevents overflow when squaring D_WIDTH values
+    //  Sparsity Engine - 3-stage pipeline
+    //    1: register the sample   2: E = I^2 + Q^2   3: compare and write
     // -------------------------------------------------------------------------
-    wire        [2*D_WIDTH:0] energy_calc;
-    wire                       valid_event;
+    reg                 s1_valid, s2_valid;
+    reg [D_WIDTH-1:0]   s1_i, s1_q, s2_i, s2_q;
+    reg [2*D_WIDTH:0]   s2_energy;
+    wire                valid_event;
 
-    assign energy_calc = ($signed(i_in) * $signed(i_in)) +
-                         ($signed(q_in) * $signed(q_in));
+    always @(posedge clk) begin
+        if (!rst_n) begin
+            s1_valid <= 1'b0;
+            s2_valid <= 1'b0;
+        end else begin
+            s1_valid <= wr_en;
+            s2_valid <= s1_valid;
+        end
+        s1_i      <= i_in;
+        s1_q      <= q_in;
+        s2_i      <= s1_i;
+        s2_q      <= s1_q;
+        s2_energy <= ($signed(s1_i) * $signed(s1_i)) +
+                     ($signed(s1_q) * $signed(s1_q));
+    end
+
     // Keep the sample when its energy is above the programmed threshold
-    assign valid_event = ($unsigned(energy_calc) > {{(2*D_WIDTH-15){1'b0}}, threshold});
+    assign valid_event = (s2_energy > {{(2*D_WIDTH-15){1'b0}}, threshold});
 
     // -------------------------------------------------------------------------
     //  Sequential core
@@ -93,13 +109,13 @@ module bouncer_buffer_energy #(
             // ------------------------------------------------------------------
             //  WRITE PATH — sparsity gated
             // ------------------------------------------------------------------
-            if (wr_en && !full) begin
+            if (s2_valid && !full) begin
                 if (valid_event) begin
                     // Above threshold: write to active bank
                     if (wr_bank == 1'b0)
-                        bank_0[wr_ptr] <= {i_in, q_in};
+                        bank_0[wr_ptr] <= {s2_i, s2_q};
                     else
-                        bank_1[wr_ptr] <= {i_in, q_in};
+                        bank_1[wr_ptr] <= {s2_i, s2_q};
 
                     total_writes <= total_writes + 1'b1;
 

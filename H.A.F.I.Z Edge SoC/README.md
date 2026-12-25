@@ -15,7 +15,7 @@ SPI flash --> PicoRV32 (RV32IM) <---------------------+
 
 | Block | File | What it does |
 |---|---|---|
-| Energy filter | `bouncer_buffer_energy.v` | Drops weak samples, buffers the rest in two 16-deep banks |
+| Energy filter | `bouncer_buffer_energy.v` | 3-stage pipeline: drops weak samples, buffers the rest in two 16-deep banks |
 | MANI | `mani.sv` | Passes an I sample only if it changed enough from the last accepted one |
 | NPU | `npu_core.v`, `npu_pcpi_wrapper.v` | INT8 multiply-accumulate on the PicoRV32 coprocessor port |
 | CPU | `picorv32.v` | PicoRV32 (open source) |
