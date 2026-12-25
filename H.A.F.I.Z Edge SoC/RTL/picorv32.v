@@ -2391,6 +2391,13 @@ module picorv32_pcpi_div (
 	reg running;
 	reg outsign;
 
+	// Negated copies of the operands and results (see picorv32_neg32 below).
+	wire [31:0] neg_rs1, neg_rs2, neg_quotient, neg_dividend;
+	picorv32_neg32 neg0 (.x(pcpi_rs1), .y(neg_rs1));
+	picorv32_neg32 neg1 (.x(pcpi_rs2), .y(neg_rs2));
+	picorv32_neg32 neg2 (.x(quotient), .y(neg_quotient));
+	picorv32_neg32 neg3 (.x(dividend), .y(neg_dividend));
+
 	always @(posedge clk) begin
 		pcpi_ready <= 0;
 		pcpi_wr <= 0;
@@ -2401,8 +2408,8 @@ module picorv32_pcpi_div (
 		end else
 		if (start) begin
 			running <= 1;
-			dividend <= (instr_div || instr_rem) && pcpi_rs1[31] ? -pcpi_rs1 : pcpi_rs1;
-			divisor <= ((instr_div || instr_rem) && pcpi_rs2[31] ? -pcpi_rs2 : pcpi_rs2) << 31;
+			dividend <= (instr_div || instr_rem) && pcpi_rs1[31] ? neg_rs1 : pcpi_rs1;
+			divisor <= ((instr_div || instr_rem) && pcpi_rs2[31] ? neg_rs2 : pcpi_rs2) << 31;
 			outsign <= (instr_div && (pcpi_rs1[31] != pcpi_rs2[31]) && |pcpi_rs2) || (instr_rem && pcpi_rs1[31]);
 			quotient <= 0;
 			quotient_msk <= 1 << 31;
@@ -2420,9 +2427,9 @@ module picorv32_pcpi_div (
 			endcase
 `else
 			if (instr_div || instr_divu)
-				pcpi_rd <= outsign ? -quotient : quotient;
+				pcpi_rd <= outsign ? neg_quotient : quotient;
 			else
-				pcpi_rd <= outsign ? -dividend : dividend;
+				pcpi_rd <= outsign ? neg_dividend : dividend;
 `endif
 		end else begin
 			if (divisor <= dividend) begin
@@ -2437,6 +2444,26 @@ module picorv32_pcpi_div (
 `endif
 		end
 	end
+endmodule
+
+/***************************************************************
+ * picorv32_neg32: two's complement negate, used by the divider
+ *
+ * y = -x, built as a log-depth prefix OR. A plain "-x" was mapped
+ * to a ripple chain that missed timing. The keep attributes stop
+ * synthesis from collapsing the stages back into that chain.
+ ***************************************************************/
+module picorv32_neg32 (
+	input  [31:0] x,
+	output [31:0] y
+);
+	(* keep *) wire [31:0] p0 = x << 1;
+	(* keep *) wire [31:0] p1 = p0 | (p0 << 1);
+	(* keep *) wire [31:0] p2 = p1 | (p1 << 2);
+	(* keep *) wire [31:0] p3 = p2 | (p2 << 4);
+	(* keep *) wire [31:0] p4 = p3 | (p3 << 8);
+	(* keep *) wire [31:0] p5 = p4 | (p4 << 16);
+	assign y = x ^ p5;
 endmodule
 
 
