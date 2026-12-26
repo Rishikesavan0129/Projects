@@ -203,5 +203,8 @@
   "DESIGN_REPAIR_BUFFER_OUTPUT_PORTS": false,
   "RSZ_DONT_TOUCH_RX": "_pad",
   "PDN_CFG": "dir::chip/pdn_cfg.tcl",
-  "PRIMARY_GDSII_STREAMOUT_TOOL": "klayout"
+  "PRIMARY_GDSII_STREAMOUT_TOOL": "klayout",
+  "EXTRA_LIBS": [
+    "dir::chip/supply_pads.lib"
+  ]
 }
