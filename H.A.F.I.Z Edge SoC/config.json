@@ -13,8 +13,96 @@
   "CLOCK_PORT": "clk",
   "CLOCK_PERIOD": 20,
   "MAX_FANOUT_CONSTRAINT": 10,
-  "PNR_SDC_FILE": "dir::constraints/hafiz_constraints.sdc",
+  "PNR_SDC_FILE": "dir::constraints/hafiz_pnr.sdc",
   "SIGNOFF_SDC_FILE": "dir::constraints/hafiz_constraints.sdc",
   "FP_CORE_UTIL": 35,
-  "PL_TARGET_DENSITY_PCT": 40
+  "PL_TARGET_DENSITY_PCT": 40,
+  "PL_RESIZER_HOLD_SLACK_MARGIN": 0.4,
+  "RUN_POST_GRT_DESIGN_REPAIR": true,
+  "DESIGN_REPAIR_MAX_WIRE_LENGTH": 500,
+  "GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH": 500,
+  "SIGNAL_WIRE_RC_LAYERS": [
+    "met1",
+    "met2"
+  ],
+  "LAYERS_RC": {
+    "*tt*": {
+      "li1": {
+        "res": 0.07176,
+        "cap": 0.0001499
+      },
+      "met1": {
+        "res": 0.0008929,
+        "cap": 0.000172375
+      },
+      "met2": {
+        "res": 0.0008929,
+        "cap": 0.000136233
+      },
+      "met3": {
+        "res": 0.0001567,
+        "cap": 0.000214962
+      },
+      "met4": {
+        "res": 0.0001567,
+        "cap": 0.000154087
+      },
+      "met5": {
+        "res": 1.781e-05,
+        "cap": 0.000154087
+      }
+    },
+    "*ff*": {
+      "li1": {
+        "res": 0.050232,
+        "cap": 0.00010493
+      },
+      "met1": {
+        "res": 0.00062503,
+        "cap": 0.000120663
+      },
+      "met2": {
+        "res": 0.00062503,
+        "cap": 9.5363e-05
+      },
+      "met3": {
+        "res": 0.00010969,
+        "cap": 0.000150473
+      },
+      "met4": {
+        "res": 0.00010969,
+        "cap": 0.000107861
+      },
+      "met5": {
+        "res": 1.2467e-05,
+        "cap": 0.000107861
+      }
+    },
+    "*ss*": {
+      "li1": {
+        "res": 0.093288,
+        "cap": 0.00019487
+      },
+      "met1": {
+        "res": 0.00116077,
+        "cap": 0.000224088
+      },
+      "met2": {
+        "res": 0.00116077,
+        "cap": 0.000177103
+      },
+      "met3": {
+        "res": 0.00020371,
+        "cap": 0.000279451
+      },
+      "met4": {
+        "res": 0.00020371,
+        "cap": 0.000200313
+      },
+      "met5": {
+        "res": 2.3153e-05,
+        "cap": 0.000200313
+      }
+    }
+  }
 }

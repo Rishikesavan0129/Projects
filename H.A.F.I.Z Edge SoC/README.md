@@ -59,9 +59,25 @@ UVM 1.2 environment with scoreboard, assertions and functional coverage. Result 
 
 The defined functional coverage bins reached 100%. Code coverage was not measured.
 
+## Physical design (sky130)
+
+RTL to GDSII with LibreLane 3.1.0.dev6, `sky130_fd_sc_hd`, `config.json`.
+
+| Result | Value |
+|---|---|
+| Clock | 50 MHz (20 ns) |
+| Worst setup / hold slack, 9 corners | +0.53 ns / +0.40 ns |
+| Max slew / max cap violations | 0 / 0 |
+| DRC (Magic, KLayout), LVS, antenna | clean |
+| Max fanout violations | 7 |
+| Standard cell area | 0.34 mm² |
+| Power (tool estimate) | 34 mW |
+
+Place and route uses a 21 ns constraint (`constraints/hafiz_pnr.sdc`); timing was then signed off at 20 ns on the same layout with `constraints/hafiz_constraints.sdc`. Area and power are from the run's report.
+
 ## Limits
 
-- No OpenLane/LibreLane run yet for this version, so no area, timing or power figures.
+- I/O timing uses assumed board delays. The design has not been taped out.
 - Instruction and data RAM are 64 bytes each, built from flip-flops.
 - The MANI write pointer stops at the last RAM word and overwrites it.
 - No pad ring and no FPGA or silicon test.
