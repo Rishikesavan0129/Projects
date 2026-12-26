@@ -14,3 +14,6 @@ set_input_transition 1.0 [get_ports {clk_pad resetn_pad ser_rx_pad wr_en_pad i_p
 set_load 10.0 $out_pads
 set_false_path -from [get_ports resetn_pad]
 set_max_fanout 10 [current_design]
+# Flash DDR mode (cfgreg bit 22) is the only user of the falling-edge output
+# registers. It is rated for a slower clock and checked in hafiz_chip_ddr.sdc.
+set_false_path -fall_from [get_clocks clk] -to [get_ports {flash_io_pad[*]}]
