@@ -206,5 +206,19 @@
   "PRIMARY_GDSII_STREAMOUT_TOOL": "klayout",
   "EXTRA_LIBS": [
     "dir::chip/supply_pads.lib"
+  ],
+  "PAD_PLACE_IO_TERMINALS": [
+    "sky130_ef_io__gpiov2_pad/PAD",
+    "sky130_ef_io__vccd_lvc_clamped_pad/VCCD_PAD",
+    "sky130_ef_io__vssd_lvc_clamped_pad/VSSD_PAD",
+    "sky130_ef_io__vddio_hvc_clamped_pad/VDDIO_PAD",
+    "sky130_ef_io__vssio_hvc_clamped_pad/VSSIO_PAD",
+    "sky130_ef_io__analog_esd_pad/P_PAD",
+    "sky130_ef_io__analog_minesd_pad/P_PAD",
+    "sky130_ef_io__analog_minesd_pad_short/P_PAD",
+    "sky130_ef_io__analog_noesd_pad/P_PAD",
+    "sky130_ef_io__analog_pad/P_PAD",
+    "sky130_ef_io__vdda_hvc_clamped_pad/VDDA_PAD",
+    "sky130_ef_io__vssa_hvc_clamped_pad/VSSA_PAD"
   ]
 }
