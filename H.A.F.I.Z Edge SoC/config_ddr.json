@@ -18,7 +18,7 @@
   "CLOCK_PORT": "clk_pad",
   "CLOCK_PERIOD": 20,
   "MAX_FANOUT_CONSTRAINT": 10,
-  "PNR_SDC_FILE": "dir::chip/hafiz_chip_ddr.sdc",
+  "PNR_SDC_FILE": "dir::chip/hafiz_chip.sdc",
   "SIGNOFF_SDC_FILE": "dir::chip/hafiz_chip_ddr.sdc",
   "PL_TARGET_DENSITY_PCT": 40,
   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.4,

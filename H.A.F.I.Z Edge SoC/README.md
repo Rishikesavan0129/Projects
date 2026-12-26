@@ -75,16 +75,35 @@ RTL to GDSII with LibreLane 3.1.0.dev6, `sky130_fd_sc_hd`, `config.json`.
 
 Place and route uses a 21 ns constraint (`constraints/hafiz_pnr.sdc`); timing was then signed off at 20 ns on the same layout with `constraints/hafiz_constraints.sdc`. Area and power are from the run's report.
 
+## Pad ring (sky130)
+
+`chip/hafiz_chip.v` wraps the unchanged core in SKY130 I/O pads: 44 signal pads, 14 supply pads, 1.8 mm x 1.8 mm die. LibreLane `Chip` flow, `config_chip.json`. The MANI and NPU debug outputs are not bonded out.
+
+![H.A.F.I.Z with pad ring](docs/hafiz_chip.png)
+
+| Check | Result |
+|---|---|
+| Timing, 50 MHz, flash DDR off (`config_chip.json`) | met: worst setup +0.11 ns, hold +0.41 ns |
+| Timing, 33 ns (about 30 MHz), DDR on (`config_ddr.json`) | met: worst setup +0.26 ns, hold +0.41 ns |
+| LVS, antenna, routing DRC | clean |
+| Max slew violations | 8 (open) |
+| KLayout DRC | 41 (open) |
+| Magic illegal overlaps | 60 (open) |
+| Magic DRC | about 2.18 million reported (open, not yet analysed) |
+
+**This chip-level layout is not signoff clean.** The layout was placed and routed once; the two timing rows come from re-running static timing on it with the two constraint files. Flash DDR mode is `cfgreg` bit 22 and is off after reset.
+
 ## Limits
 
 - I/O timing uses assumed board delays. The design has not been taped out.
 - Instruction and data RAM are 64 bytes each, built from flip-flops.
 - The MANI write pointer stops at the last RAM word and overwrites it.
-- No pad ring and no FPGA or silicon test.
+- The pad ring layout still has open DRC and slew violations.
+- No FPGA or silicon test.
 
 ## Who did what
 
-Architecture by S. Rishi Kesavan. Bug fixes, boot/UART integration and the UVM environment were written with AI assistance. Simulation runs for the UVM results were done by the author.
+Architecture by S. Rishi Kesavan. Bug fixes, boot/UART integration, the UVM environment and the pad ring wrapper and configuration were written with AI assistance. Simulation runs for the UVM results were done by the author.
 
 ## License
 
