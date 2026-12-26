@@ -13,11 +13,11 @@ Silicon engineer focused on low-power computer architecture, Domain-Specific Arc
 
 **Verification:** UVM, SystemVerilog Assertions (SVA), Cycle-Accurate Modeling
 
-**Physical Design:** RTL-to-GDSII, OpenLane, Yosys, OpenROAD, Magic, OpenSTA (Sky130, ASAP7)
+**Physical Design:** RTL-to-GDSII, LibreLane, OpenLane, Yosys, OpenROAD, Magic, KLayout, Netgen, OpenSTA, IIC-OSIC-TOOLS (Sky130, ASAP7)
 
 **Core Architectures**
 
-**H.A.F.I.Z. Edge SoC (Hardware Architecture for In-Phase and Quatra-Phase Zeroes)**
+**H.A.F.I.Z. Edge SoC (Hardware Architecture for In-Phase and Quadrature-Phase Zeroes)**
 
 Neuromorphic-Inspired RISC-V SoC
 
