@@ -6,3 +6,6 @@ Third-party code, under the ISC licence (see the header in each file):
 - RTL/spimemio.v    PicoSoC, Copyright Claire Xenia Wolf
 - RTL/simpleuart.v  PicoSoC, Copyright Claire Xenia Wolf
 - tb/spiflash.v     PicoSoC, Copyright Claire Xenia Wolf
+
+The pad ring files under chip/ adapt settings and scripts from
+github.com/lai3d/suanpan (Apache-2.0).

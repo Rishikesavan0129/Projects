@@ -2872,9 +2872,7 @@ module picorv32_wb #(
 	// Instantiate the Bouncer Buffer Energy module
 	bouncer_buffer_energy #(
 		.D_WIDTH  (16),
-		.DEPTH    (64),
-		.THRESHOLD(500)   // Default; runtime override via iq_threshold not wired
-		                  // into the localparam but exposed on port for reference
+		.DEPTH    (64)
 	) u_bouncer_buffer (
 		.clk          (clk),
 		.rst_n        (resetn),
@@ -2882,6 +2880,7 @@ module picorv32_wb #(
 		.wr_en        (buf_wr_en),
 		.i_in         (iq_i_in),
 		.q_in         (iq_q_in),
+		.threshold    (16'd500),
 		.full         (buf_full),
 		// Read side — exposed on top-level ports for downstream consumer
 		.rd_en        (buf_rd_en),

@@ -16,7 +16,7 @@ module tb_boot;
   spiflash flash(.csb(csb),.clk(sck),.io0(io[0]),.io1(io[1]),.io2(io[2]),.io3(io[3]));
 
   reg [7:0] exp [0:5]; integer n=0, err=0, k; reg [7:0] b;
-  initial begin exp[0]="O"; exp[1]="K"; exp[2]=10; exp[3]=31; exp[4]=8'h5A; exp[5]=42; end
+  initial begin exp[0]="O"; exp[1]="K"; exp[2]=10; exp[3]=31; exp[4]=8'h5A; exp[5]=50; end
   // UART monitor (divider 4 -> 6 clocks per bit)
   initial begin
     wait(rn); #2000;
@@ -29,7 +29,8 @@ module tb_boot;
   initial begin
     repeat(10) @(negedge clk); rn=1;
     wait(n==5); repeat(50) @(negedge clk);
-    for (k=0;k<64;k=k+1) begin @(negedge clk); we=1; i=42; q=0; end
+    for (k=0;k<64;k=k+1) begin @(negedge clk); we=1; i=40; q=0; end   // 1600: dropped at 2000
+    for (k=0;k<64;k=k+1) begin @(negedge clk); we=1; i=50; q=0; end   // 2500: kept
     @(negedge clk); we=0;
     wait(n==6);
     $display("%s: %0d bytes, %0d errors, trap=%b", (err==0 && !trap)?"PASS":"FAIL", n, err, trap); $finish;

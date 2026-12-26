@@ -236,6 +236,10 @@ package hafiz_pkg;
       end
     endfunction
 
+    // input pipeline of the filter: a sample is judged 2 cycles after it arrives
+    bit wr_d[2];
+    logic signed [15:0] i_d[2], q_d[2];
+
     // energy gate and ping-pong buffer: only passing samples come out, in order
     function void check_filter(cycle_obs t);
       longint e;
@@ -252,12 +256,14 @@ package hafiz_pkg;
           end
         end
       end
-      if (t.wr_en && !t.full) begin
-        e = longint'(t.i) * longint'(t.i) + longint'(t.q) * longint'(t.q);
+      if (wr_d[1] && !t.full) begin
+        e = longint'(i_d[1]) * longint'(i_d[1]) + longint'(q_d[1]) * longint'(q_d[1]);
         cv_energy = e; cg_filter.sample();
-        if (e > ENERGY_TH) begin fifo.push_back({t.i, t.q}); n_pass++; end
+        if (e > ENERGY_TH) begin fifo.push_back({i_d[1], q_d[1]}); n_pass++; end
         else n_drop++;
       end
+      wr_d[1] = wr_d[0];  i_d[1] = i_d[0];  q_d[1] = q_d[0];
+      wr_d[0] = t.wr_en;  i_d[0] = t.i;     q_d[0] = t.q;
     endfunction
 
     function void check_npu(cycle_obs t);

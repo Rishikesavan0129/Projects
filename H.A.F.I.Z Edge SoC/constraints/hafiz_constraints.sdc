@@ -96,7 +96,7 @@ set_false_path -from [get_ports resetn]
 # ------------------------------------------------------------------------------
 # 6. Max Fanout / Transition
 # ------------------------------------------------------------------------------
-set_max_fanout  20  [current_design]
+set_max_fanout  10  [current_design]
 set_max_transition 1.5 [current_design]  ;# ns — sky130 limit ~1.5 ns
 
 # ------------------------------------------------------------------------------
@@ -113,3 +113,7 @@ set_input_delay  -min $input_delay_min  -clock clk [get_ports {ser_rx flash_io*_
 set_output_delay -max $output_delay_max -clock clk [get_ports {ser_tx flash_csb flash_clk flash_io*_do flash_io*_oe trap}]
 set_output_delay -min $output_delay_min -clock clk [get_ports {ser_tx flash_csb flash_clk flash_io*_do flash_io*_oe trap}]
 set_driving_cell -lib_cell sky130_fd_sc_hd__buf_4 -pin X [get_ports {ser_rx flash_io*_di}]
+
+# SPI flash outputs: the flash needs only 1-2 ns data setup (W25Q128 datasheet),
+# so use 2 ns for the chip plus an assumed 2 ns board margin, not the 8 ns default.
+set_output_delay -max 4.0 -clock clk [get_ports {flash_csb flash_clk flash_io*_do flash_io*_oe}]

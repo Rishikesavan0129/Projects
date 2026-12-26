@@ -6,7 +6,7 @@
 module hafiz_soc_top #(
   parameter integer MEM_WORDS     = 16,     // REDUCED: 64 Bytes to prevent ABC Optimizer hang
   parameter integer DATA_WORDS    = 16,     // REDUCED: 64 Bytes to prevent ABC Optimizer hang
-  parameter integer FIFO_DEPTH    = 64,     // EDNMP bank depth
+  parameter integer FIFO_DEPTH    = 16,     // EDNMP bank depth
   parameter integer EDNMP_THRESH  = 500,    // I²+Q² energy threshold
   parameter integer MANI_TH_INIT  = 32      // MANI default th_hab (0x20)
 )(
@@ -15,8 +15,8 @@ module hafiz_soc_top #(
 
   // --- Sensor front-end (ADC) -----------------------------------------------
   input  wire        sensor_wr_en,
-  input  wire signed [15:0] i_in,
-  input  wire signed [15:0] q_in,
+  input  wire        [15:0] i_in,
+  input  wire        [15:0] q_in,
 
   // --- Debug / verification outputs -----------------------------------------
   output wire [31:0] mani_status_out,      
@@ -146,18 +146,19 @@ module hafiz_soc_top #(
   wire        ednmp_empty;
   wire        ednmp_full;
   wire        ednmp_active_bank;
+  reg  [15:0] reg_ednmp_thresh;   // CSR 0x2000_0000
   reg         ednmp_rd_en_r;
 
   bouncer_buffer_energy #(
     .D_WIDTH   (16),
-    .DEPTH     (FIFO_DEPTH),
-    .THRESHOLD (EDNMP_THRESH)
+    .DEPTH     (FIFO_DEPTH)
   ) u_ednmp (
     .clk         (clk),
     .rst_n       (rst_n),
     .wr_en       (sensor_wr_en),
     .i_in        (i_in),
     .q_in        (q_in),
+    .threshold   (reg_ednmp_thresh),
     .full        (ednmp_full),
     .rd_en       (ednmp_rd_en_r),
     .rd_data     (ednmp_rd_data),
@@ -209,7 +210,6 @@ module hafiz_soc_top #(
   reg        mem_ready_r;
   reg [31:0] mem_rdata_r;
   reg [15:0] reg_mani_th_hab;   
-  reg [15:0] reg_ednmp_thresh;  
   reg [DMEM_AW-1:0] mani_write_ptr;
 
   assign mani_th_hab_csr = reg_mani_th_hab;

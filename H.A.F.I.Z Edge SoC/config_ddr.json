@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "version": 2,
+    "flow": "Chip"
+  },
+  "DESIGN_NAME": "hafiz_chip",
+  "VERILOG_FILES": [
+    "dir::RTL/picorv32.v",
+    "dir::RTL/bouncer_buffer_energy.v",
+    "dir::RTL/mani.sv",
+    "dir::RTL/npu_core.v",
+    "dir::RTL/npu_pcpi_wrapper.v",
+    "dir::RTL/spimemio.v",
+    "dir::RTL/simpleuart.v",
+    "dir::RTL/hafiz_soc_top.v",
+    "dir::chip/hafiz_chip.v"
+  ],
+  "CLOCK_PORT": "clk_pad",
+  "CLOCK_PERIOD": 20,
+  "MAX_FANOUT_CONSTRAINT": 10,
+  "PNR_SDC_FILE": "dir::chip/hafiz_chip.sdc",
+  "SIGNOFF_SDC_FILE": "dir::chip/hafiz_chip_ddr.sdc",
+  "PL_TARGET_DENSITY_PCT": 40,
+  "PL_RESIZER_HOLD_SLACK_MARGIN": 0.4,
+  "RUN_POST_GRT_DESIGN_REPAIR": true,
+  "DESIGN_REPAIR_MAX_WIRE_LENGTH": 500,
+  "GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH": 500,
+  "SIGNAL_WIRE_RC_LAYERS": [
+    "met1",
+    "met2"
+  ],
+  "LAYERS_RC": {
+    "*tt*": {
+      "li1": {
+        "res": 0.07176,
+        "cap": 0.0001499
+      },
+      "met1": {
+        "res": 0.0008929,
+        "cap": 0.000172375
+      },
+      "met2": {
+        "res": 0.0008929,
+        "cap": 0.000136233
+      },
+      "met3": {
+        "res": 0.0001567,
+        "cap": 0.000214962
+      },
+      "met4": {
+        "res": 0.0001567,
+        "cap": 0.000154087
+      },
+      "met5": {
+        "res": 1.781e-05,
+        "cap": 0.000154087
+      }
+    },
+    "*ff*": {
+      "li1": {
+        "res": 0.050232,
+        "cap": 0.00010493
+      },
+      "met1": {
+        "res": 0.00062503,
+        "cap": 0.000120663
+      },
+      "met2": {
+        "res": 0.00062503,
+        "cap": 9.5363e-05
+      },
+      "met3": {
+        "res": 0.00010969,
+        "cap": 0.000150473
+      },
+      "met4": {
+        "res": 0.00010969,
+        "cap": 0.000107861
+      },
+      "met5": {
+        "res": 1.2467e-05,
+        "cap": 0.000107861
+      }
+    },
+    "*ss*": {
+      "li1": {
+        "res": 0.093288,
+        "cap": 0.00019487
+      },
+      "met1": {
+        "res": 0.00116077,
+        "cap": 0.000224088
+      },
+      "met2": {
+        "res": 0.00116077,
+        "cap": 0.000177103
+      },
+      "met3": {
+        "res": 0.00020371,
+        "cap": 0.000279451
+      },
+      "met4": {
+        "res": 0.00020371,
+        "cap": 0.000200313
+      },
+      "met5": {
+        "res": 2.3153e-05,
+        "cap": 0.000200313
+      }
+    }
+  },
+  "RUN_LINTER": false,
+  "FP_SIZING": "absolute",
+  "DIE_AREA": [
+    0,
+    0,
+    1801,
+    1801
+  ],
+  "CORE_AREA": [
+    280,
+    280,
+    1521,
+    1521
+  ],
+  "PAD_SOUTH": [
+    "io_clk",
+    "io_resetn",
+    "io_rx",
+    "io_tx",
+    "io_trap",
+    "pwr_vccd_s",
+    "conn_s",
+    "pwr_vssd_s",
+    "pwr_vddio_s",
+    "pwr_vssio_s",
+    "io_csb",
+    "io_sck",
+    "io_io0",
+    "io_io1",
+    "io_io2",
+    "io_io3"
+  ],
+  "PAD_EAST": [
+    "io_i0",
+    "io_i1",
+    "io_i2",
+    "io_i3",
+    "io_i4",
+    "pwr_vccd_e",
+    "conn_e",
+    "pwr_vssd_e",
+    "pwr_vdda_e",
+    "io_i5",
+    "io_i6",
+    "io_i7",
+    "io_i8",
+    "io_i9",
+    "io_i10"
+  ],
+  "PAD_NORTH": [
+    "io_i11",
+    "io_i12",
+    "io_i13",
+    "io_i14",
+    "io_i15",
+    "pwr_vccd_n",
+    "conn_n",
+    "pwr_vssd_n",
+    "pwr_vddio_n",
+    "pwr_vssio_n",
+    "io_wr",
+    "io_q0",
+    "io_q1",
+    "io_q2",
+    "io_q3",
+    "io_q4"
+  ],
+  "PAD_WEST": [
+    "io_q5",
+    "io_q6",
+    "io_q7",
+    "io_q8",
+    "io_q9",
+    "pwr_vccd_w",
+    "conn_w",
+    "pwr_vssd_w",
+    "pwr_vssa_w",
+    "io_q10",
+    "io_q11",
+    "io_q12",
+    "io_q13",
+    "io_q14",
+    "io_q15"
+  ],
+  "PAD_CFG": "dir::chip/pad_cfg.tcl",
+  "PAD_SPACING_MULTIPLE": 1,
+  "PDN_CORE_RING": true,
+  "PDN_CORE_RING_CONNECT_TO_PADS": true,
+  "PDN_CORE_RING_VWIDTH": 10,
+  "PDN_CORE_RING_HWIDTH": 10,
+  "DESIGN_REPAIR_BUFFER_INPUT_PORTS": false,
+  "DESIGN_REPAIR_BUFFER_OUTPUT_PORTS": false,
+  "RSZ_DONT_TOUCH_RX": "_pad",
+  "PDN_CFG": "dir::chip/pdn_cfg.tcl",
+  "PRIMARY_GDSII_STREAMOUT_TOOL": "klayout",
+  "EXTRA_LIBS": [
+    "dir::chip/supply_pads.lib"
+  ],
+  "PAD_PLACE_IO_TERMINALS": [
+    "sky130_ef_io__gpiov2_pad/PAD",
+    "sky130_ef_io__vccd_lvc_clamped_pad/VCCD_PAD",
+    "sky130_ef_io__vssd_lvc_clamped_pad/VSSD_PAD",
+    "sky130_ef_io__vddio_hvc_clamped_pad/VDDIO_PAD",
+    "sky130_ef_io__vssio_hvc_clamped_pad/VSSIO_PAD",
+    "sky130_ef_io__analog_esd_pad/P_PAD",
+    "sky130_ef_io__analog_minesd_pad/P_PAD",
+    "sky130_ef_io__analog_minesd_pad_short/P_PAD",
+    "sky130_ef_io__analog_noesd_pad/P_PAD",
+    "sky130_ef_io__analog_pad/P_PAD",
+    "sky130_ef_io__vdda_hvc_clamped_pad/VDDA_PAD",
+    "sky130_ef_io__vssa_hvc_clamped_pad/VSSA_PAD"
+  ]
+}
